@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nelson Cotes</title>
+<meta name="description" content="Nelson Cotes, Ingeniería de Sistemas en Riohacha. Apps, motores y dispositivos que siguen funcionando cuando se cae el internet.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nelson Cotes">
+<meta property="og:description" content="Sistemas que no se caen cuando se cae el internet. Apps, motores y dispositivos desde Riohacha.">
+<meta property="og:url" content="https://thewiche.github.io/">
+<meta property="og:image" content="https://thewiche.github.io/img/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Antes de pintar: usa el tema que la persona eligió o, si no ha elegido, el de su equipo. */
+(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('tema')}catch(e){}
+if(t!=='dark'&&t!=='light')t=r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.dataset.theme=t})()
+</script>
+<style>
+@font-face{font-family:"Mona Sans";src:url(fuentes/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{color-scheme:light;--fondo:#fff;--tinta:#101312;--gris:#59625f;--suave:#838d89;--raya:#e1e6e4;--aro:#101312;--ancho:100%;--boton:#101312;--boton-t:#fff}
+:root[data-theme=dark]{color-scheme:dark;--fondo:#000;--tinta:#f3f4f5;--gris:#a7acb4;--suave:#a7acb4;--raya:#25282d;--aro:#0b0c0e;--ancho:112%;--boton:#f3f4f5;--boton-t:#000}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-anchor:none;background:var(--fondo);color:var(--tinta);font:400 17px/1.5 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+h1,h2,h3{font-stretch:var(--ancho);text-wrap:balance}
+:focus-visible{outline:3px solid #3a86ff;outline-offset:3px;border-radius:6px}
+.marco{width:min(1240px,100%);margin-inline:auto;padding-inline:max(22px,4vw)}
+:root[data-theme=dark] .solo-claro,:root:not([data-theme=dark]) .solo-oscuro{display:none!important}
+.salta{position:absolute;left:-999px;top:8px;z-index:20;background:var(--boton);color:var(--boton-t);padding:12px 18px;border-radius:12px}.salta:focus{left:12px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="salta" href="#proyectos">Ir a los proyectos</a>
+
+<style>
+.barra{position:sticky;top:0;z-index:10;background:var(--fondo)}
+.barra>div{display:flex;align-items:center;gap:22px;height:64px;white-space:nowrap}
+.barra a{color:var(--gris);text-decoration:none;font-size:15.5px;padding:12px 0}.barra a:hover{color:var(--tinta)}
+.barra .yo{margin-right:auto;color:var(--tinta);font-size:17px;font-weight:680;letter-spacing:-.02em;font-stretch:var(--ancho)}
+#tema{display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;border:0;border-radius:50%;background:none;color:var(--tinta);cursor:pointer;box-shadow:inset 0 0 0 1px var(--raya)}
+#tema:hover{box-shadow:inset 0 0 0 1px var(--gris)}
+@media(max-width:560px){.barra .extra{display:none}}
+</style>
+<header class="barra"><div class="marco">
+  <a class="yo" href="#inicio">Nelson Cotes</a>
+  <a class="extra" href="#proyectos">Proyectos</a>
+  <a class="extra" href="#trabajo">Con qué trabajo</a>
+  <a href="#contacto">Contacto</a>
+  <button id="tema" type="button" aria-label="Cambiar entre versión clara y oscura">
+    <svg class="solo-oscuro" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2.200M12 19.300v2.200M2.500 12h2.200M19.300 12h2.200M5.300 5.300l1.500 1.500M17.200 17.200l1.500 1.500M5.300 18.700l1.500-1.500M17.200 6.800l1.500-1.500"/></svg>
+    <svg class="solo-claro" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.200A8.300 8.300 0 0 1 9.800 4a8.300 8.300 0 1 0 10.200 10.200z"/></svg>
+  </button>
+</div></header>
+
+<main>
+<style>
+.inicio{padding-block:40px 44px}
+.inicio h1{font-size:clamp(35px,10.800vw,46px);line-height:1.05;font-weight:640;letter-spacing:-.045em}
+.inicio h1 span{color:var(--suave)}
+.inicio .soy{color:var(--gris);margin-top:22px;max-width:38ch}
+.bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.bt{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--boton);color:var(--boton-t);font-size:16px;font-weight:620;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.bt.s{background:none;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--suave)}
+.bt:hover{opacity:.86}
+/* Versión oscura: titular ancho y las apps al frente, cada una con su luz */
+:root[data-theme=dark] .inicio{padding-block:28px 0;overflow-x:clip}
+:root[data-theme=dark] .inicio h1{font-weight:720;letter-spacing:-.04em;line-height:1.03;font-size:clamp(33px,10.450vw,46px)}
+:root[data-theme=dark] .inicio h1 span{display:block;font:400 17px/1.5 "Mona Sans",system-ui,sans-serif;letter-spacing:0;font-stretch:100%;margin-top:18px;text-wrap:pretty}
+:root[data-theme=dark] .inicio .soy{margin-top:0}
+:root[data-theme=dark] .bt.s{box-shadow:inset 0 0 0 1px #474b52}
+.decir{position:relative;z-index:2}
+.trio{position:relative;width:390px;height:492px;left:50%;margin:10px 0 0 -195px;perspective:1100px;clip-path:inset(-240px -400px 0)}
+.trio::before{content:"";position:absolute;inset:-190px -400px 0;background:radial-gradient(270px 290px at 50% 50%,rgba(124,58,237,.75),transparent 78%),radial-gradient(230px 300px at calc(50% - 226px) 70%,rgba(90,190,150,.42),transparent 80%),radial-gradient(230px 300px at calc(50% + 226px) 70%,rgba(50,200,165,.42),transparent 80%)}
+.trio::after{content:"";position:absolute;inset:auto -400px 0;height:150px;z-index:4;background:linear-gradient(transparent,#000 92%)}
+.trio div{position:absolute;border-radius:32px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 0 7px #0b0c0e,0 0 0 8px rgba(255,255,255,.16),0 30px 50px rgba(0,0,0,.6)}
+.trio .t1{width:212px;left:89px;top:44px;z-index:3}
+.trio .t2{width:188px;left:-24px;top:92px;transform:rotateY(20deg) rotateZ(-5deg);z-index:2}
+.trio .t3{width:188px;right:-24px;top:92px;transform:rotateY(-20deg) rotateZ(5deg);z-index:2}
+@media(min-width:760px){
+  .inicio{padding-block:76px 72px}
+  .inicio h1{font-size:clamp(50px,6vw,80px);line-height:1.03;max-width:1120px}
+  .inicio .soy{font-size:20px;margin-top:30px}
+  :root[data-theme=dark] .inicio{padding-block:20px 0}
+  :root[data-theme=dark] .inicio h1{font-size:clamp(44px,4.700vw,66px);max-width:none}
+  :root[data-theme=dark] .inicio h1 span{font-size:19px;margin-top:24px}
+  :root[data-theme=dark] .inicio .soy{font-size:19px}
+}
+@media(min-width:980px){
+  :root[data-theme=dark] .inicio .marco{display:grid;grid-template-columns:minmax(0,1.050fr) minmax(0,1fr);align-items:center;gap:30px}
+  .trio{height:640px;left:auto;margin:0 auto;width:520px;perspective:1400px}
+  .trio .t1{width:280px;left:120px;top:30px}.trio .t2,.trio .t3{width:246px;top:92px}.trio .t2{left:-14px}.trio .t3{right:-14px}
+  .trio::before{inset:-120px -400px 0;background:radial-gradient(360px 380px at 50% 50%,rgba(124,58,237,.7),transparent 78%),radial-gradient(320px 380px at 37% 62%,rgba(90,190,150,.4),transparent 80%),radial-gradient(320px 380px at 63% 62%,rgba(50,200,165,.4),transparent 80%)}
+}
+</style>
+<section class="inicio" id="inicio"><div class="marco">
+  <div class="decir">
+    <h1>Sistemas que no se caen cuando se cae el internet. <span>Apps, motores y dispositivos desde Riohacha.</span></h1>
+    <p class="soy">Soy Nelson Cotes y estudio Ingeniería de Sistemas en la Universidad de La Guajira.</p>
+    <p class="bts"><a class="bt" href="#proyectos">Ver proyectos</a><a class="bt s" href="#contacto">Escríbeme</a></p>
+  </div>
+  <div class="trio solo-oscuro" aria-hidden="true">
+    <div class="t2"><img src="img/acceso-tel-osc.webp" width="720" height="1508" alt=""></div>
+    <div class="t3"><img src="img/vyro.webp" width="720" height="1104" alt=""></div>
+    <div class="t1"><img src="img/thebase.webp" width="720" height="1360" alt=""></div>
+  </div>
+</div></section>
+
+<style>
+#proyectos{padding-block:8px 30px}
+h2{font-size:clamp(30px,4.400vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1.08}
+#proyectos>h2{margin-bottom:20px}
+:root:not([data-theme=dark]) .t-proyectos{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.p{display:grid;gap:8px;margin-bottom:56px}
+.caja{position:relative;overflow:hidden;margin-inline:-10px;border-radius:28px;padding:26px 24px 0;background:var(--pastel)}
+:root[data-theme=dark] .caja{background:radial-gradient(110% 75% at 100% 100%,rgb(var(--luz)/.30),transparent),#0d0e10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.caja h3{display:flex;align-items:center;gap:14px;font-size:clamp(25px,2.600vw,33px);font-weight:680;letter-spacing:-.035em;line-height:1.1}
+.caja h3 img{width:48px;height:48px;border-radius:13px;flex:none}
+.caja .i-kroma{background:#1a1210;padding:10px}
+.caja>p{margin-top:12px;max-width:34ch;color:#34403c}
+:root[data-theme=dark] .caja>p{color:#b0b5bc}
+.vista{position:relative;height:352px;margin-top:26px}
+.tel{position:absolute;left:50%;top:6px;width:226px;margin-left:-113px;border-radius:30px 30px 0 0;overflow:hidden;box-shadow:0 0 0 6px var(--aro),0 24px 50px rgba(16,40,32,.28)}
+:root[data-theme=dark] .tel{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 0 7px #08090a,0 0 0 8px rgba(255,255,255,.16),0 30px 60px rgba(0,0,0,.6)}
+.tel img{width:100%;height:auto}
+.esc{position:absolute;left:0;top:0;width:640px;max-width:none;height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(16,19,18,.12),0 24px 60px rgba(16,40,32,.2)}
+:root[data-theme=dark] .esc{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 -10px 60px rgba(0,0,0,.5)}
+figure{margin:0}
+figcaption{color:var(--gris);font-size:14px;line-height:1.4;margin:10px 0 0;text-align:right}
+/* Con qué responde cada proyecto */
+.ficha dl>div{padding:15px 0;border-top:1px solid var(--raya)}
+.ficha dl>div:first-child{border:0}
+.ficha dt{font-weight:640;letter-spacing:-.01em;margin-bottom:2px}
+.ficha dd{color:var(--gris);text-wrap:pretty}
+.ficha dd a{color:var(--tinta);text-underline-offset:3px;text-decoration-color:var(--suave)}
+.ir{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ir .bt{min-height:44px;padding-inline:18px;font-size:15.500px;border-radius:22px}
+@media(max-width:759px){
+  :root[data-theme=dark] #acceso .tel,:root:not([data-theme=dark]) #acceso .esc,.grande{display:none}
+}
+@media(min-width:760px){
+  .chico{display:none}
+  .caja{margin-inline:0;border-radius:34px;padding:36px 38px 0}
+  .caja>p{font-size:19px}
+  .vista{height:430px;margin-top:34px}
+  .esc{width:min(112%,900px)}
+  .tel{width:262px;margin-left:-131px}
+  #acceso .tel{left:auto;right:8px;top:62px;width:214px;margin:0;z-index:2}
+  #acceso .esc{width:min(104%,860px)}
+  #kroma .esc{width:min(128%,1000px)}
+}
+@media(min-width:980px){
+  #proyectos{padding-block:30px 40px}
+  .p{grid-template-columns:minmax(0,1.450fr) minmax(0,1fr);gap:60px;align-items:center;margin-bottom:96px}
+  .p:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.450fr)}.p:nth-of-type(even) figure{order:2}
+}
+/* Comparador de Vora */
+.compara{position:absolute;inset:0 -24px;--x:52%;background:conic-gradient(rgba(16,19,18,.09) 25%,transparent 0 50%,rgba(16,19,18,.09) 0 75%,transparent 0) 0 0/26px 26px,#fff}
+:root[data-theme=dark] .compara{background:conic-gradient(rgba(255,255,255,.09) 25%,transparent 0 50%,rgba(255,255,255,.09) 0 75%,transparent 0) 0 0/26px 26px,#141519}
+.compara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.compara .antes{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.compara i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.500px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.compara i::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101312' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:0 2px 14px rgba(0,0,0,.4)}
+.compara input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compara:focus-within i::after{outline:3px solid #3a86ff;outline-offset:3px}
+@media(min-width:760px){.compara{inset:0 -38px}}
+</style>
+<section id="proyectos" class="marco">
+  <h2 class="t-proyectos">Proyectos</h2>
+
+  <article class="p" id="acceso" style="--luz:143 220 190;--pastel:#dff3ea">
+    <figure><div class="caja">
+      <h3><img src="img/i-acceso.svg" width="48" height="48" alt="">Control de acceso</h3>
+      <p>Una cerradura con ESP32 que abre con tarjeta aunque se caiga la red.</p>
+      <div class="vista">
+        <img class="esc solo-oscuro" src="img/acceso-panel-osc.webp" width="1600" height="991" loading="lazy" alt="Panel web de la cerradura: estado de la puerta principal y actividad en vivo">
+        <img class="esc solo-claro" src="img/acceso-panel-cla.webp" width="1600" height="991" loading="lazy" alt="Panel web de la cerradura: estado de la puerta principal y actividad en vivo">
+        <div class="tel"><img class="solo-claro" src="img/acceso-tel-cla.webp" width="720" height="1508" alt="El panel en un teléfono, con el control para abrir la puerta"><img class="solo-oscuro" src="img/acceso-tel-osc.webp" width="720" height="1508" loading="lazy" alt="El panel en un teléfono, con el control para abrir la puerta"></div>
+      </div>
+    </div><figcaption>Datos de demostración</figcaption></figure>
+    <div class="ficha">
+      <dl>
+        <div><dt>Qué hace</dt><dd>Une lector, firmware, servidor y panel web. Desde el panel se abre a distancia, se registran tarjetas y se crean pases de invitado con PIN.</dd></div>
+        <div><dt>Sin internet</dt><dd>La cerradura decide con la lista de tarjetas que tiene guardada y anota los accesos para subirlos cuando vuelva la red.</dd></div>
+        <div><dt>Una decisión</dt><dd>Cada orden remota va firmada, vence en segundos y sirve una sola vez. Repetir un mensaje viejo no abre la puerta. <a href="https://github.com/TheWiche/control-acceso/blob/c43e3b98e791a13abb709426971165a254a09135/firmware/src/net.cpp#L45-L66">Ver en el código</a></dd></div>
+        <div><dt>Hecho con</dt><dd>ESP32 y C++, React, TypeScript, Supabase y MQTT</dd></div>
+      </dl>
+      <p class="ir"><a class="bt s" href="https://github.com/TheWiche/control-acceso">Código</a></p>
+    </div>
+  </article>
+
+  <article class="p" id="thebase" style="--luz:124 58 237;--pastel:#ebe5fb">
+    <figure><div class="caja">
+      <h3><img src="img/i-thebase.webp" width="48" height="48" alt="">TheBase</h3>
+      <p>La billetera del mesero: mesas, cuentas y cierre de turno en Android.</p>
+      <div class="vista"><div class="tel"><img src="img/thebase.webp" width="720" height="1360" loading="lazy" alt="Pantalla de pedidos de TheBase, agrupados por mesa"></div></div>
+    </div></figure>
+    <div class="ficha">
+      <dl>
+        <div><dt>Qué hace</dt><dd>Lleva los pedidos de cada mesa, divide la cuenta por productos y guarda la foto de cada transferencia.</dd></div>
+        <div><dt>Sin internet</dt><dd>Funciona el turno completo. Solo espera la actualización del menú, y la app ya trae una copia.</dd></div>
+        <div><dt>Una decisión</dt><dd>El turno no se cierra si queda un pedido por entregar, una mesa abierta o una transferencia sin legalizar. <a href="https://github.com/TheWiche/the-base/blob/a4e468ffc0d91bf7a8d64d71697a3657f7894198/lib/features/cierre/presentation/providers/cierre_providers.dart#L58-L96">Ver en el código</a></dd></div>
+        <div><dt>Hecho con</dt><dd>Flutter, Riverpod e Isar</dd></div>
+      </dl>
+      <p class="ir"><a class="bt s" href="https://thewiche.github.io/the-base/">Sitio y descarga</a><a class="bt s" href="https://github.com/TheWiche/the-base">Código</a></p>
+    </div>
+  </article>
+
+  <article class="p" id="kroma" style="--luz:232 90 42;--pastel:#ffe6da">
+    <figure><div class="caja">
+      <h3><img class="i-kroma" src="img/i-kroma.svg" width="48" height="48" alt="">Kroma QR</h3>
+      <p>Diseña códigos QR y los saca por lotes o en hojas para imprimir.</p>
+      <div class="vista">
+        <img class="esc grande" src="img/kroma.webp" width="1600" height="914" loading="lazy" alt="Kroma QR: contenido y estilo a la izquierda, vista previa del código a la derecha">
+        <div class="tel chico" style="width:264px;margin-left:-132px"><img src="img/kroma-codigo.webp" width="820" height="1129" loading="lazy" alt="Vista previa de un código QR naranja con su nivel de contraste"></div>
+      </div>
+    </div></figure>
+    <div class="ficha">
+      <dl>
+        <div><dt>Qué hace</dt><dd>Enlaces, redes Wi-Fi, chats de WhatsApp y contactos, con formas, colores y logo propios. De un CSV salen cientos de códigos en un ZIP.</dd></div>
+        <div><dt>Sin internet</dt><dd>Una vez abierta la página, genera y descarga sin conexión. El contenido nunca pasa por un servidor.</dd></div>
+        <div><dt>Una decisión</dt><dd>Mide el contraste entre el código y el fondo, y avisa cuando baja de 3:1, el mínimo de WCAG para gráficos. <a href="https://github.com/TheWiche/Kroma_QR/blob/c6d61d41b02a15858c75b23a98a65155fa4a46f3/src/lib/qr-engine.ts#L427-L467">Ver en el código</a></dd></div>
+        <div><dt>Hecho con</dt><dd>React, TypeScript, Vite y Tailwind CSS</dd></div>
+      </dl>
+      <p class="ir"><a class="bt s" href="https://github.com/TheWiche/Kroma_QR">Código</a></p>
+    </div>
+  </article>
+
+  <article class="p" id="vora" style="--luz:109 91 255;--pastel:#e4e6fb">
+    <figure><div class="caja">
+      <h3><img src="img/i-vora.webp" width="48" height="48" alt="">Vora</h3>
+      <p>Un editor de fotos con IA que no sube tus fotos.</p>
+      <div class="vista">
+        <div class="compara">
+          <img src="img/vora-despues.webp" width="1100" height="1100" loading="lazy" alt="El ave recortada, sin fondo">
+          <img class="antes" src="img/vora-antes.webp" width="1100" height="1100" loading="lazy" alt="Un ave roja frente a un follaje desenfocado">
+          <i></i>
+          <input id="comparar" type="range" min="0" max="100" value="52" aria-label="Comparar la foto con el recorte">
+        </div>
+      </div>
+    </div><figcaption>Recorte del motor de Vora. Desliza para comparar.</figcaption></figure>
+    <div class="ficha">
+      <dl>
+        <div><dt>Qué hace</dt><dd>Capas, curvas, retoque y cinco modelos que quitan fondos, borran objetos, seleccionan con un clic, amplían y desenfocan. Está en beta para Android y Windows.</dd></div>
+        <div><dt>Sin internet</dt><dd>Edita todo con los modelos ya descargados. Cada uno se baja una sola vez.</dd></div>
+        <div><dt>Una decisión</dt><dd>Para borrar objetos usa el modelo de 208 MB. El liviano dejaba manchas oscuras en los huecos grandes. <a href="https://github.com/TheWiche/vora/blob/61f54caec009fefe034cc7ab12c9de064f1f353c/rust/src/engine/model.rs#L10-L13">Ver en el código</a></dd></div>
+        <div><dt>Hecho con</dt><dd>Flutter, Rust y ONNX Runtime</dd></div>
+      </dl>
+      <p class="ir"><a class="bt s" href="https://github.com/TheWiche/vora/releases/latest">Descargar</a><a class="bt s" href="https://github.com/TheWiche/vora">Código</a></p>
+    </div>
+  </article>
+
+  <article class="p" id="vyro" style="--luz:66 221 181;--pastel:#d9f1f3">
+    <figure><div class="caja">
+      <h3><img src="img/i-vyro.webp" width="48" height="48" alt="">Vyro</h3>
+      <p>Música y video en Android, Android TV y Windows.</p>
+      <div class="vista"><div class="tel"><img src="img/vyro.webp" width="720" height="1104" loading="lazy" alt="Reproductor de Vyro, según el sitio del proyecto"></div></div>
+    </div><figcaption>Imagen del sitio de Vyro</figcaption></figure>
+    <div class="ficha">
+      <dl>
+        <div><dt>Qué hace</dt><dd>Descarga desde un enlace, reconoce la canción que está sonando y arma una biblioteca para oír sin conexión.</dd></div>
+        <div><dt>Sin internet</dt><dd>Suena todo lo guardado. Si se acaba la cola, arma la siguiente tanda con lo que hay, sin repetir un artista tres veces seguidas.</dd></div>
+        <div><dt>Una decisión</dt><dd>Antes de instalar una actualización, compara el archivo con el SHA-256 publicado. Si no coincide, lo borra. <a href="https://github.com/TheWiche/vyro/blob/bc994b504935e2c0d102e9591273d0983a68d69d/lib/core/services/app_update_service.dart#L839-L849">Ver en el código</a></dd></div>
+        <div><dt>Hecho con</dt><dd>Flutter, Kotlin y Media3</dd></div>
+      </dl>
+      <p class="ir"><a class="bt s" href="https://thewiche.github.io/vyro/">Sitio y descarga</a><a class="bt s" href="https://github.com/TheWiche/vyro">Código</a></p>
+    </div>
+  </article>
+</section>
+
+<style>
+.mas{padding-block:0 72px}
+.mas ul{list-style:none;display:grid;gap:14px;margin:22px -10px 0}
+.mas li a{display:block;height:100%;border-radius:28px;overflow:hidden;background:var(--pastel);text-decoration:none;padding:24px 24px 0;position:relative}
+:root[data-theme=dark] .mas li a{background:radial-gradient(110% 80% at 60% 100%,rgb(var(--luz)/.34),transparent),#0d0e10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.mas h3{font-size:23px;font-weight:680;letter-spacing:-.03em;line-height:1.15}
+.mas p{font-size:16px;margin-top:6px;color:#34403c;max-width:32ch}
+:root[data-theme=dark] .mas p{color:#b0b5bc}
+.mas .ver{position:relative;height:236px;margin-top:20px}
+.mas .ver img{position:absolute;max-width:none}
+.mas .foto{left:0;top:4px;width:560px;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(16,19,18,.14),0 18px 44px rgba(16,30,60,.2)}
+.mas .ave{height:306px;width:auto;left:50%;top:0;transform:translateX(-52%)}
+.mas .moto{width:min(100%,350px);height:auto;left:50%;top:10px;transform:translateX(-50%)}
+.otros{margin-top:22px;font-size:15px;color:var(--gris)}.otros a{text-underline-offset:3px}
+@media(min-width:760px){.mas ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-inline:0}.mas{padding-bottom:110px}}
+</style>
+<section class="marco mas" aria-labelledby="t-mas">
+  <h2 id="t-mas">También hice</h2>
+  <ul>
+    <li><a href="https://github.com/TheWiche/photo-editor-online" style="--luz:77 141 255;--pastel:#e2ecfb"><h3>Estudio Foto</h3><p>Editor con capas e IA que corre dentro del navegador.</p><div class="ver"><img class="foto" src="img/estudio-foto.webp" width="1400" height="875" loading="lazy" alt="Editor con una foto de montañas al atardecer y el panel de capas"></div></a></li>
+    <li><a href="https://github.com/TheWiche/ProyectoAvesXR" style="--luz:250 190 30;--pastel:#fdf0c8"><h3>Aves XR</h3><p>Cinco aves de La Guajira en realidad aumentada, sobre tarjetas impresas.</p><div class="ver"><img class="ave" src="img/turpial.webp" width="900" height="923" loading="lazy" alt="Un turpial, una de las aves del proyecto"></div></a></li>
+    <li><a href="https://github.com/TheWiche/ProyectoMotosXR" style="--luz:190 200 215;--pastel:#e9ecf0"><h3>Motos XR</h3><p>Catálogo de cinco motos en 3D y realidad aumentada.</p><div class="ver"><img class="moto" src="img/moto.webp" width="720" height="481" loading="lazy" alt="Una de las motos del catálogo"></div></a></li>
+  </ul>
+  <p class="otros"><a href="https://github.com/TheWiche?tab=repositories">Más en GitHub</a></p>
+</section>
+
+<style>
+.usa{padding-block:0 84px}
+.usa dl{margin-top:16px}
+.usa dl>div{display:grid;gap:2px;padding:17px 0;border-top:1px solid var(--raya)}
+.usa dl>div:first-child{border:0}
+.usa dt{color:var(--gris)}
+.usa dd{font-size:clamp(20px,2.500vw,30px);font-weight:620;letter-spacing:-.03em;line-height:1.22;font-stretch:var(--ancho);text-wrap:balance}
+@media(min-width:760px){.usa{padding-bottom:120px}.usa dl>div{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:baseline;padding:22px 0}}
+</style>
+<section class="marco usa" id="trabajo">
+  <h2>Con qué trabajo</h2>
+  <dl>
+    <div><dt>Apps</dt><dd>Flutter, Dart y Kotlin</dd></div>
+    <div><dt>Motores y firmware</dt><dd>Rust, C++ y ESP32</dd></div>
+    <div><dt>Web</dt><dd>TypeScript, React y Vite</dd></div>
+    <div><dt>Datos y servidor</dt><dd>Supabase, Postgres, Isar, MQTT y Python</dd></div>
+    <div><dt>IA en el equipo</dt><dd>ONNX Runtime y WebGPU</dd></div>
+    <div><dt>3D y realidad aumentada</dt><dd>Blender, MindAR y model-viewer</dd></div>
+  </dl>
+</section>
+
+<style>
+.fin{background:#dff3ea;color:#101312}
+:root[data-theme=dark] .fin{background:radial-gradient(70% 120% at 50% 118%,rgba(124,58,237,.62),transparent 72%),radial-gradient(44% 90% at 8% 118%,rgba(90,190,150,.4),transparent 74%),radial-gradient(44% 90% at 92% 118%,rgba(50,200,165,.4),transparent 74%),#000;color:#f3f4f5}
+.fin .marco{padding-block:72px 40px}
+.fin h2{font-size:clamp(40px,7vw,84px)}
+.fin p{margin-top:16px;max-width:36ch;font-size:18px}
+.correo{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:30px}
+.correo a{font-size:clamp(23px,6.200vw,44px);font-weight:660;font-stretch:var(--ancho);letter-spacing:-.04em;text-underline-offset:.14em;text-decoration-thickness:2px;overflow-wrap:anywhere}
+:root[data-theme=dark] .correo a{font-size:clamp(21px,5.700vw,42px)}
+.redes{list-style:none;display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:34px}
+.redes a{display:inline-block;padding:10px 0;font-weight:600;text-underline-offset:4px}
+.fin small{display:block;margin-top:56px;font-size:14px;line-height:1.5;opacity:.78}
+#aviso{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:max-content;max-width:calc(100% - 32px);padding:13px 20px;border-radius:24px;background:var(--boton);color:var(--boton-t);font-size:15.500px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style>
+<section class="fin" id="contacto"><div class="marco">
+  <h2>Escríbeme</h2>
+  <p>Si tienes un sistema que se cae, o una idea que no debería depender de la señal, cuéntame.</p>
+  <div class="correo"><a href="mailto:cotesyepez@gmail.com">cotesyepez@gmail.com</a><button class="bt" id="copiar" type="button">Copiar correo</button></div>
+  <ul class="redes">
+    <li><a href="https://github.com/TheWiche">GitHub</a></li>
+    <li><a href="https://x.com/nelsonwillinton">X</a></li>
+    <li><a href="https://youtube.com/channel/UC8SWv_-GcB1r9kiSZ16N1dw">YouTube</a></li>
+  </ul>
+  <small>Riohacha, La Guajira. <span id="guardada" hidden>Esta página quedó guardada en tu equipo: también abre sin internet.</span></small>
+</div></section>
+</main>
+<div id="aviso" role="status" hidden></div>
+
+<script>
+{
+  const raiz = document.documentElement, $ = id => document.getElementById(id);
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)');
+  const pintarBarra = () => document.querySelector('meta[name=theme-color]').content = raiz.dataset.theme === 'dark' ? '#000000' : '#ffffff';
+  const aviso = (texto, ms = 5000) => { const a = $('aviso'); a.textContent = texto; a.hidden = false; clearTimeout(aviso.t); aviso.t = setTimeout(() => a.hidden = true, ms); };
+  pintarBarra();
+
+  /* Cambio de versión: la nueva se abre en círculo desde el botón y la lectura queda en el mismo punto. */
+  $('tema').addEventListener('click', () => {
+    const nuevo = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
+    const poner = () => {
+      const ancla = [...document.querySelectorAll('.p,.mas,.usa,.fin')].reverse().find(e => e.getBoundingClientRect().top < innerHeight / 2);
+      const antes = ancla && ancla.getBoundingClientRect().top;
+      raiz.dataset.theme = nuevo;
+      try { localStorage.setItem('tema', nuevo); } catch (e) {}
+      if (ancla) scrollBy({ top: ancla.getBoundingClientRect().top - antes, behavior: 'instant' });
+      pintarBarra();
+    };
+    if (!document.startViewTransition || quieto.matches) return poner();
+    const b = $('tema').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(poner).ready.then(() => raiz.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 560, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  });
+  /* Si la persona no ha elegido, sigue el tema del equipo. */
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change', e => {
+    let elegido = null; try { elegido = localStorage.getItem('tema'); } catch (x) {}
+    if (!elegido) { raiz.dataset.theme = e.matches ? 'dark' : 'light'; pintarBarra(); }
+  });
+
+  $('comparar').addEventListener('input', e => e.target.parentElement.style.setProperty('--x', e.target.value + '%'));
+
+  $('copiar').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('cotesyepez@gmail.com'); aviso('Correo copiado'); }
+    catch (e) { aviso('No se pudo copiar. Mantén pulsado el correo para copiarlo.'); }
+  });
+
+  /* La página también cumple lo que promete: se guarda y abre sin conexión. */
+  addEventListener('offline', () => aviso('Se cayó tu internet y esta página sigue aquí.', 7000));
+  if ('serviceWorker' in navigator)
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => $('guardada').hidden = false).catch(() => {});
+}
+</script>
+</body>
+</html>
